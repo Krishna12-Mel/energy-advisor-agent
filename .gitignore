@@ -224,3 +224,5 @@ __marimo__/
 
 data/raw/
 .DS_Store
+practice/
+data/processed/*.csv
