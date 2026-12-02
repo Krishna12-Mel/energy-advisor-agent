@@ -1,0 +1,4 @@
+Model,MAE,RMSE,R2
+Baseline (same day last week),2.66,4.948,0.722
+Linear Regression,2.128,3.581,0.855
+Random Forest,2.065,3.529,0.859
