@@ -1,0 +1,62 @@
+import requests
+import ollama
+
+API_URL = "http://127.0.0.1:8000"
+MODEL = "llama3.2"
+
+
+def get_forecast(household: str, date: str) -> dict:
+    """Get the predicted and actual electricity use (kWh) for a household on a date.
+
+    Args:
+        household: Household ID, for example MAC000221
+        date: Date in YYYY-MM-DD format, for example 2013-10-15
+    """
+    response = requests.get(f"{API_URL}/forecast", params={"household": household, "date": date})
+    return response.json()
+
+
+def get_anomalies(household: str) -> dict:
+    """Get the days when a household used much more electricity than expected.
+
+    Args:
+        household: Household ID, for example MAC000221
+    """
+    response = requests.get(f"{API_URL}/anomalies", params={"household": household})
+    return response.json()
+
+
+TOOLS = {"get_forecast": get_forecast, "get_anomalies": get_anomalies}
+
+
+SYSTEM_PROMPT = (
+    "You are an energy-saving advisor for UK households. "
+    "Always use the tools to get real numbers before answering. "
+    "Never invent figures. Explain results simply, in kWh, and give one practical tip."
+)
+
+
+def ask(question: str) -> str:
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": question},
+    ]
+    response = ollama.chat(model=MODEL, messages=messages, tools=list(TOOLS.values()))
+    messages.append(response.message)
+
+    for call in response.message.tool_calls or []:
+        print(f"  [agent used tool: {call.function.name} {call.function.arguments}]")
+        result = TOOLS[call.function.name](**call.function.arguments)
+        messages.append({"role": "tool", "content": str(result), "tool_name": call.function.name})
+
+    final = ollama.chat(model=MODEL, messages=messages)
+    return final.message.content
+
+
+if __name__ == "__main__":
+    print("Energy advisor (type 'quit' to stop)")
+    while True:
+        question = input("\nYou: ")
+        if question.lower() in ("quit", "exit"):
+            break
+        print("\nAdvisor:", ask(question))
