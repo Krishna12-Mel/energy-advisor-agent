@@ -34,7 +34,8 @@ SYSTEM_PROMPT = (
     "Always use the tools to get real numbers before answering, and never invent figures. "
     "This data covers electricity only, not gas, so do not give heating advice unless the home may use electric heating. "
     "Base your tip on the household's own data: mention the date, the kWh and how many times above expected it was, "
-    "and whether it was a weekend, holiday or winter day. "
+    "and whether it was a weekend, holiday or winter day. " 
+    "If a tool returns an error or no data, say so clearly and stop. Never assume, guess or make up data. "
     "Explain simply, in kWh, and end with one practical, electricity-specific tip."
 )
 

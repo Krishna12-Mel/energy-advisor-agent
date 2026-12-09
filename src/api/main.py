@@ -41,6 +41,11 @@ def forecast(household: str, date: str):
 
 @app.get("/anomalies")
 def anomalies(household: str):
+    if household not in demo["LCLid"].values:
+        raise HTTPException(status_code=404, detail="Unknown household")
+
+
+    
     rows = demo[(demo["LCLid"] == household) & (demo["is_unusual"] == 1)]
     return {
         "household": household,
