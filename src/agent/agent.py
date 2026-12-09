@@ -31,8 +31,11 @@ TOOLS = {"get_forecast": get_forecast, "get_anomalies": get_anomalies}
 
 SYSTEM_PROMPT = (
     "You are an energy-saving advisor for UK households. "
-    "Always use the tools to get real numbers before answering. "
-    "Never invent figures. Explain results simply, in kWh, and give one practical tip."
+    "Always use the tools to get real numbers before answering, and never invent figures. "
+    "This data covers electricity only, not gas, so do not give heating advice unless the home may use electric heating. "
+    "Base your tip on the household's own data: mention the date, the kWh and how many times above expected it was, "
+    "and whether it was a weekend, holiday or winter day. "
+    "Explain simply, in kWh, and end with one practical, electricity-specific tip."
 )
 
 
