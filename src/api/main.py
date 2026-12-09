@@ -46,7 +46,8 @@ def anomalies(household: str):
         "household": household,
         "unusual_days": [
             {
-                "date": d.strftime("%Y-%m-%d"),
+                "date": d.strftime("%Y-%m-%d"),    
+                "weekday": d.strftime("%A"),
                 "actual_kwh": round(float(a), 2),
                 "predicted_kwh": round(float(p), 2),
                 "times_expected": round(float(x), 2),
