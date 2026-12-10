@@ -24,9 +24,17 @@ def get_anomalies(household: str) -> dict:
     """
     response = requests.get(f"{API_URL}/anomalies", params={"household": household})
     return response.json()
+    
+def get_greenest_times() -> dict:
+    """Get the three half-hour slots in the next 24 hours when Great Britain's electricity
+    grid is forecast to be cleanest (lowest gCO2/kWh). Use this for questions about the
+    best time to run appliances such as a washing machine or dishwasher.
+    """
+    response = requests.get(f"{API_URL}/carbon")
+    return response.json()
 
-
-TOOLS = {"get_forecast": get_forecast, "get_anomalies": get_anomalies}
+TOOLS = {"get_forecast": get_forecast, "get_anomalies": get_anomalies,
+         "get_greenest_times": get_greenest_times}
 
 
 SYSTEM_PROMPT = (
