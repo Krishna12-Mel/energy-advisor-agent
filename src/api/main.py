@@ -37,7 +37,11 @@ def list_households():
 # Part C
 @app.get("/forecast")
 def forecast(household: str, date: str):
-    row = demo[(demo["LCLid"] == household) & (demo["day"] == pd.to_datetime(date))]
+    try:
+        day = pd.to_datetime(date, format="%Y-%m-%d")
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Date must be in YYYY-MM-DD format, for example 2013-10-15")
+    row = demo[(demo["LCLid"] == household) & (demo["day"] == day)]
     if row.empty:
         raise HTTPException(status_code=404, detail="No data for that household and date")
     r = row.iloc[0]
